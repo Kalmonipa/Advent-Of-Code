@@ -1,24 +1,35 @@
 import { createLogger, LogLevel } from "../utils/logger";
+import { Coordinates } from "./types";
 const logger = createLogger(LogLevel.DEBUG);
 
 // Converts a string array to a number array
 export function convertToNumber(strArray: string[]): number[] {
-    let numArray: number[] = [];
+  let numArray: number[] = [];
 
-    strArray.forEach((str) => {
-        numArray.push(Number(str))
-    })
+  strArray.forEach((str) => {
+    numArray.push(Number(str));
+  });
 
-    return numArray;
+  return numArray;
 }
 
 export function convertStringToNumber(str: string): number {
-    return Number(str)
+  return Number(str);
 }
 
 // Converts a string to an array of strings based on new lines
 export function convertStringToArray(strArray: string): string[] {
-    return strArray.split("\n")
+  return strArray.split("\n");
+}
+
+/**
+ * Finds the Manhattan distance between 2 sets of coordinates
+ */
+export function calculateManhattanDistance(
+  coordOne: Coordinates,
+  coordTwo: Coordinates,
+) {
+  return coordOne.x - coordTwo.x + (coordOne.y - coordTwo.y);
 }
 
 /**
@@ -30,11 +41,11 @@ export function convertStringToArray(strArray: string): string[] {
  * @returns {string[][]}
  */
 export function convertStringIntoMatrix(content: string): string[][] {
-    return content.split('\n').map(row => row.split(""))
+  return content.split("\n").map((row) => row.split(""));
 }
 
 export function printMatrix(matrix: string[][]) {
-    for (const element of matrix) {
-        logger.debug(element.toString())
-    }
+  for (const element of matrix) {
+    logger.debug(element.toString());
+  }
 }
