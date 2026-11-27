@@ -23,4 +23,5 @@ mkdir $DIRECTORY
 cp base/*.ts $DIRECTORY/
 
 # Copy input files
-cp base/*.txt $DIRECTORY/
+touch $DIRECTORY/test-input.txt
+touch $DIRECTORY/input.txt
